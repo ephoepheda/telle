@@ -1,0 +1,22 @@
+{
+  "name": "Ethio Telecom - telebirr",
+  "short_name": "telebirr",
+  "description": "One App For All Your Needs - Ethio Telecom",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#8CC63F",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "img/ethiotelecom.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/ethiotelecom.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

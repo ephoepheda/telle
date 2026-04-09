@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ethio Telecom | telebirr</title>
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#8CC63F">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="telebirr">
+    <link rel="apple-touch-icon" href="img/ethiotelecom.png">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Material Symbols -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- APP CONTAINER -->
+    <main class="app-container">
+
+        <!-- =======================================
+             MODULE A: LOGIN SCREEN
+        ======================================== -->
+        <section id="login-screen" class="screen active">
+            <div class="login-header">
+                <div class="logo-container">
+                    <img src="img/ethiotelecom.png" alt="Ethio Telecom" style="height: 35px; width: auto;"
+                        onerror="console.error('Ethio Telecom image not found in img/ folder.')">
+                    <img src="https://telebirr.et/static/media/logo.8d2aa2ab.png" alt="telebirr" class="telebirr-logo"
+                        onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSIyMiIgdmlld2JveD0iMCAwIDgwIDIyIj48dGV4dCB4PSIwIiB5PSIxNSIgZmlsbD0iIzA2ODNEMyIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBzdHlsZT0iZm9udC1zaXplOjE0cHg7Ij50ZWxlYmlycjwvdGV4dD48L3N2Zz4='">
+                </div>
+                <div class="lang-selector">
+                    <span>English</span>
+                    <span class="material-symbols-outlined">arrow_drop_down</span>
+                </div>
+            </div>
+
+            <div class="login-body">
+                <!-- Welcome Full Phrase Rotator (One by One) -->
+                <div class="welcome-rotator"
+                    style="height: 24px; overflow: hidden; margin-bottom: 25px; text-align: center; width: 100%; background: white;">
+                    <div class="full-phrase-slide">Welcome to telebirr SuperApp!</div>
+                </div>
+                <h4 class="primary-text">All-in-One</h4>
+                <h1 class="title">Login</h1>
+                <div class="title-underline"></div>
+
+                <div class="input-group">
+                    <label for="mobile-num">Mobile Number</label>
+                    <div class="input-wrapper">
+                        <span class="country-code">+251</span>
+                        <input type="tel" id="mobile-num" value="909806525" placeholder="Enter number">
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-block" onclick="navigateTo('pin-screen')">Next</button>
+
+                <div class="register-link">
+                    <span>Don't have an account ?</span> <a href="#">Create New Account</a>
+                </div>
+
+                <div class="support-links">
+                    <a href="#">teleHub</a>
+                    <a href="#">Help</a>
+                </div>
+            </div>
+
+            <div class="login-footer">
+                <a href="#">Terms and Conditions</a>
+                <p>@2026 Ethio telecom.All rights reserved<br>1.2.9 version</p>
+            </div>
+        </section>
+
+        <!-- =======================================
+             MODULE A.2: PIN SCREEN
+        ======================================== -->
+        <section id="pin-screen" class="screen">
+            <div class="page-header" style="background: transparent; border: none; padding-top: 40px;">
+                <span class="material-symbols-outlined back-btn" onclick="navigateTo('login-screen')">arrow_back</span>
+            </div>
+            <div class="login-body" style="justify-content: flex-start; margin-top: 20px;">
+                <h1 class="title" style="text-align: center; font-size: 24px;">Enter PIN</h1>
+                <div class="pin-container" style="margin-top: 40px;">
+                    <div class="pin-dots">
+                        <div class="pin-dot"></div>
+                        <div class="pin-dot"></div>
+                        <div class="pin-dot"></div>
+                        <div class="pin-dot"></div>
+                        <div class="pin-dot"></div>
+                        <div class="pin-dot"></div>
+                    </div>
+                </div>
+                <a href="#" style="text-align: center; color: var(--brand-green); font-size: 14px; margin-top: 20px; display: block; text-decoration: none; font-weight: 500;">Forgot PIN</a>
+
+                <div class="pin-keypad">
+                    <div class="keypad-row">
+                        <div class="key" onclick="pinKeyPress('1')">1</div>
+                        <div class="key" onclick="pinKeyPress('2')">2</div>
+                        <div class="key" onclick="pinKeyPress('3')">3</div>
+                    </div>
+                    <div class="keypad-row">
+                        <div class="key" onclick="pinKeyPress('4')">4</div>
+                        <div class="key" onclick="pinKeyPress('5')">5</div>
+                        <div class="key" onclick="pinKeyPress('6')">6</div>
+                    </div>
+                    <div class="keypad-row">
+                        <div class="key" onclick="pinKeyPress('7')">7</div>
+                        <div class="key" onclick="pinKeyPress('8')">8</div>
+                        <div class="key" onclick="pinKeyPress('9')">9</div>
+                    </div>
+                    <div class="keypad-row">
+                        <div class="key empty"></div>
+                        <div class="key" onclick="pinKeyPress('0')">0</div>
+                        <div class="key" onclick="pinKeyDel()">
+                            <span class="material-symbols-outlined">backspace</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =======================================
+             MODULE B: HOME DASHBOARD
+        ======================================== -->
+        <section id="home-screen" class="screen" style="overflow: hidden;">
+            <div class="home-scroll-area" style="height: 100%; overflow-y: auto; overflow-x: hidden;">
+                <div
+                    style="background: white; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; z-index: 20; position: relative;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <img src="img/ethiotelecom.png" alt="Ethio Telecom" style="height: 35px; width: auto;">
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <img src="img/telebirr.png" alt="telebirr" class="telebirr-logo"
+                            style="height: 35px; width: auto;">
+                    </div>
+                </div>
+
+                <!-- Top Green Section -->
+                <div class="dashboard-header" style="border-radius: 0 0 30px 30px; padding-top: 25px;">
+                    <div class="top-bar">
+                        <div class="user-profile">
+                            <div class="avatar"><span class="material-symbols-outlined">person</span></div>
+                            <span class="greeting">Selam, EFERIM</span>
+                        </div>
+                        <div class="header-actions">
+                            <span class="material-symbols-outlined">search</span>
+                            <span class="material-symbols-outlined" onclick="navigateTo('transactions-screen')"
+                                style="cursor: pointer;">notifications</span>
+                            <div class="lang-selector white">
+                                <span>English</span>
+                                <span class="material-symbols-outlined">arrow_drop_down</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="balances-container">
+                        <div class="balance-item main">
+                            <div class="bal-title">
+                                <span>Balance (ETB)</span>
+                                <span class="material-symbols-outlined eye-icon"
+                                    onclick="toggleMasks()">visibility</span>
+                            </div>
+                            <div class="bal-amount">20,453.50</div>
+                        </div>
+
+                        <div class="sub-balances">
+                            <div class="balance-item">
+                                <div class="bal-title">
+                                    <span>Endekise (ETB)</span>
+                                    <span class="material-symbols-outlined eye-icon"
+                                        onclick="toggleMasks()">visibility</span>
+                                </div>
+                                <div class="bal-amount">3,200.50</div>
+                            </div>
+                            <div class="balance-item">
+                                <div class="bal-title">
+                                    <span>Reward (ETB)</span>
+                                    <span class="material-symbols-outlined eye-icon"
+                                        onclick="toggleMasks()">visibility</span>
+                                </div>
+                                <div class="bal-amount">150.00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Content Section -->
+                <div class="dashboard-content">
+                    <div class="action-grid-wrapper" style="padding: 0; overflow: hidden;">
+                        <div class="slider-banner" style="overflow: hidden; white-space: nowrap;">
+                            <span class="marquee-text">ONE APP FOR ALL YOUR NEEDS!</span>
+                        </div>
+
+                        <div class="slider-dots" style="margin: 15px 0 10px 0;">
+                            <div class="slider-dot active"></div>
+                            <div class="slider-dot"></div>
+                            <div class="slider-dot"></div>
+                            <div class="slider-dot"></div>
+                            <div class="slider-dot"></div>
+                        </div>
+
+                        <div class="slider-actions"
+                            style="display:flex; justify-content:flex-end; padding:0 15px; margin-bottom:10px;">
+                            <div class="transaction-details-link"
+                                style="color:var(--action-blue); font-size:13px; font-weight:600; display:flex; align-items:center;">
+                                Transaction Details <span class="material-symbols-outlined"
+                                    style="font-size:18px;">chevron_right</span>
+                            </div>
+                        </div>
+
+                        <div class="swipe-container"
+                            style="display: flex; overflow-x: auto; scroll-snap-type: x mandatory; width: 100%;">
+                            <style>
+                                .swipe-container::-webkit-scrollbar {
+                                    display: none;
+                                }
+                            </style>
+
+                            <!-- Page 1 (Swipeable) -->
+                            <div class="swipe-page"
+                                style="min-width: 100%; scroll-snap-align: start; padding: 0 15px 20px 15px;">
+                                <div class="action-grid">
+                                    <div class="grid-card">
+                                        <span class="material-symbols-outlined icon-green">output</span>
+                                        <span>Send<br>Money</span>
+                                    </div>
+                                    <div class="grid-card">
+                                        <span class="material-symbols-outlined icon-green">account_balance_wallet</span>
+                                        <span>Cash In/<br>Out</span>
+                                    </div>
+                                    <div class="grid-card">
+                                        <span class="material-symbols-outlined icon-green">redeem</span>
+                                        <span>Airtime/<br>Buy Package</span>
+                                    </div>
+                                    <div class="grid-card">
+                                        <img src="img/zemen.png" alt="Zemen" class="real-bank-logo">
+                                        <span>Zemen<br>GEBEYA</span>
+                                    </div>
+
+                                    <div class="grid-card">
+                                        <img src="img/dashen.png" alt="Dashen" class="real-bank-logo">
+                                        <span>Financial<br>Service...<br>With Dashen</span>
+                                    </div>
+                                    <div class="grid-card">
+                                        <img src="img/cbe.png" alt="CBE" class="real-bank-logo">
+                                        <span>Financial<br>Service...<br>With CBE</span>
+                                    </div>
+                                    <div class="grid-card">
+                                        <img src="img/siinqee.png" alt="Siinqee" class="real-bank-logo">
+                                        <span>Financial<br>Service...<br>with Siinqee</span>
+                                    </div>
+                                    <div class="grid-card" onclick="navigateTo('transfer-screen')">
+                                        <span class="material-symbols-outlined icon-green">account_balance</span>
+                                        <span>Transfer to<br>Bank</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Page 2 (Swipeable) -->
+                            <div class="swipe-page"
+                                style="min-width: 100%; scroll-snap-align: start; padding: 0 15px 20px 15px;">
+                                <div class="app-grid">
+                                    <div class="app-card">
+                                        <div class="app-logo-box">
+                                            <span class="material-symbols-outlined"
+                                                style="color:#d4af37; font-size: 24px;">workspace_premium</span>
+                                            <div
+                                                style="position:absolute; bottom:2px; right:2px; background:red; color:white; font-size:8px; padding:1px 3px; border-radius:3px; font-weight:bold;">
+                                                5th</div>
+                                        </div>
+                                        <span>telebirr 5th<br>year anniv<br>ersary</span>
+                                    </div>
+
+                                    <div class="app-card">
+                                        <div class="app-logo-box">
+                                            <div
+                                                style="width:30px; height:30px; border-radius:50%; background:linear-gradient(45deg, #f06c27, #1e3c72); display:flex; justify-content:center; align-items:center; color:white; font-weight:bold; font-size:10px; font-style:italic;">
+                                                AB</div>
+                                        </div>
+                                        <span>Financial<br>Service<br>with Awash</span>
+                                    </div>
+
+                                    <div class="app-card">
+                                        <div class="app-logo-box">
+                                            <span class="material-symbols-outlined icon-green"
+                                                style="margin:0; font-size: 28px;">storefront</span>
+                                        </div>
+                                        <span>Pay for<br>Merchant</span>
+                                    </div>
+
+                                    <div class="app-card">
+                                        <div class="app-logo-box">
+                                            <div style="display:flex; align-items:center; color:var(--brand-green);">
+                                                <span style="font-weight:bold; font-size:14px;">the</span>
+                                                <span class="material-symbols-outlined"
+                                                    style="font-size:18px;">bolt</span>
+                                            </div>
+                                        </div>
+                                        <span>teleEV<br>Charging</span>
+                                    </div>
+
+                                    <div class="app-card">
+                                        <div class="app-logo-box">
+                                            <img src="https://telebirr.et/static/media/logo.8d2aa2ab.png" alt="TOLO"
+                                                style="width:35px; height:15px; opacity:0; position:absolute;">
+                                            <div style="color:#005193; font-weight:800; font-size:12px;">TOLO</div>
+                                        </div>
+                                        <span>TOLO<br>Payment</span>
+                                    </div>
+
+                                    <div class="app-card">
+                                        <div class="app-logo-box">
+                                            <div
+                                                style="background:#4a90e2; color:white; width:26px; height:26px; border-radius:50%; display:flex; justify-content:center; align-items:center; font-weight:bold; font-size:11px; font-style:italic;">
+                                                YY</div>
+                                        </div>
+                                        <span>AA Traffic<br>Penalty<br>Payment</span>
+                                    </div>
+
+                                    <div class="app-card">
+                                        <div class="app-logo-box">
+                                            <div
+                                                style="background:#4a90e2; color:white; width:26px; height:26px; border-radius:50%; display:flex; justify-content:center; align-items:center; font-weight:bold; font-size:11px; font-style:italic;">
+                                                YY</div>
+                                        </div>
+                                        <span>AATMA<br>Parking<br>Payment</span>
+                                    </div>
+
+                                    <div class="app-card" style="justify-content:center;">
+                                        <div class="app-logo-box" style="border: none; box-shadow: none;">
+                                            <span class="material-symbols-outlined icon-green"
+                                                style="margin:0; border:2px solid var(--brand-green); border-radius:50%; font-size:20px; padding:3px;">add</span>
+                                        </div>
+                                        <span>More</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ad Banner -->
+                    <div class="ad-banner banner-green">
+                        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=800"
+                            alt="Car Ad" class="ad-bg">
+                        <div class="ad-content">
+                            <span>Above <strong style="font-size:24px;">60 Million</strong> ETB</span>
+                            <h2>Tele Play</h2>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- End home-scroll-area -->
+
+            <!-- Scan QR Overlay Button -->
+            <button class="btn-scan-qr">
+                <span class="material-symbols-outlined">qr_code_scanner</span>
+                Scan QR
+            </button>
+
+            <!-- Bottom Navigation -->
+            <div class="bottom-nav green-nav">
+                <div class="nav-item active">
+                    <div class="nav-dot"></div>
+                    <span class="material-symbols-outlined">home</span>
+                    <span>Home</span>
+                </div>
+                <div class="nav-item">
+                    <span class="material-symbols-outlined">credit_card</span>
+                    <span>Payment</span>
+                </div>
+                <div class="nav-item">
+                    <span class="material-symbols-outlined">grid_view</span>
+                    <span>Apps</span>
+                </div>
+                <div class="nav-item">
+                    <span class="material-symbols-outlined">chat</span>
+                    <span>Engage</span>
+                </div>
+                <div class="nav-item">
+                    <span class="material-symbols-outlined">person</span>
+                    <span>Account</span>
+                </div>
+            </div>
+
+            <div class="fab-map">
+                <span class="material-symbols-outlined">location_on</span>
+            </div>
+        </section>
+
+
+        <!-- =======================================
+             MODULE C: TRANSFER TO BANK SCREEN
+        ======================================== -->
+        <section id="transfer-screen" class="screen">
+            <div class="page-header">
+                <span class="material-symbols-outlined back-btn" onclick="navigateTo('home-screen')">arrow_back</span>
+                <h2>Transfer to Bank</h2>
+            </div>
+
+            <div class="transfer-body">
+                <!-- Ad Banner -->
+                <div class="ad-banner mini" style="margin-top: 0;">
+                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=800"
+                        alt="Car Ad" class="ad-bg">
+                    <div class="ad-content">
+                        <span>Above <strong style="font-size:18px;">60 Million</strong> ETB</span>
+                        <h2 style="font-size: 20px;">Tele Play</h2>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="input-group">
+                        <label>Select Bank</label>
+                        <div class="dropdown-trigger" onclick="openBankSheet()">
+                            <span id="selected-bank-text">Please Choose</span>
+                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Account No</label>
+                        <div class="basic-input">
+                            <input type="number" id="account-num" placeholder="Enter Account Number"
+                                oninput="checkTransferForm()">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Recipient Name</label>
+                        <div class="basic-input">
+                            <input type="text" id="recipient-name" placeholder="Enter Recipient Name"
+                                oninput="checkTransferForm()">
+                        </div>
+                    </div>
+
+                    <button id="btn-transfer-next" class="btn btn-primary btn-block disabled"
+                        onclick="submitTransfer()">Next</button>
+                </div>
+
+                <div class="recent-section">
+                    <h3>Recent</h3>
+                    <div class="no-record">
+                        <div class="no-record-icon">
+                            <span class="material-symbols-outlined check">check_box</span>
+                            <div class="sad-face">
+                                <span class="material-symbols-outlined">sentiment_dissatisfied</span>
+                            </div>
+                        </div>
+                        <p>No Record</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =======================================
+             MODULE C.2: AMOUNT SCREEN
+        ======================================== -->
+        <section id="amount-screen" class="screen">
+            <div class="page-header" style="border: none; padding-bottom: 10px;">
+                <span class="material-symbols-outlined back-btn"
+                    onclick="navigateTo('transfer-screen')">arrow_back</span>
+                <h2>Transfer to Bank</h2>
+            </div>
+
+            <div class="amount-body" style="padding: 0 20px;">
+                <div class="bank-info-card">
+                    <div class="bank-info-icon" id="amount-bank-icon">❖</div>
+                    <div class="bank-info-details">
+                        <div class="info-name" id="amount-recipient-name">EFREM ESHETU AYELA</div>
+                        <div class="info-bank" id="amount-bank-details">Commercial Bank of Ethiopia (1000587091538)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="amount-input-section">
+                    <label>Amount</label>
+                    <div class="amount-input-wrapper">
+                        <input type="text" id="transfer-amount" value="50" readonly>
+                        <span class="currency">(ETB)</span>
+                    </div>
+                    <div class="amount-balance" id="amount-balance-val">Balance: 20,453.50(ETB)</div>
+                    <a href="#" class="add-notes">Add notes(optional)</a>
+                </div>
+            </div>
+
+            <div class="keypad-grid">
+                <div class="key" onclick="keypadPress('1')">1</div>
+                <div class="key" onclick="keypadPress('2')">2</div>
+                <div class="key" onclick="keypadPress('3')">3</div>
+                <div class="key" onclick="keypadDel()"><span class="material-symbols-outlined">backspace</span></div>
+
+                <div class="key" onclick="keypadPress('4')">4</div>
+                <div class="key" onclick="keypadPress('5')">5</div>
+                <div class="key" onclick="keypadPress('6')">6</div>
+                <div class="key transfer-btn" onclick="executeTransfer()" style="grid-row: span 3;">Transfer</div>
+
+                <div class="key" onclick="keypadPress('7')">7</div>
+                <div class="key" onclick="keypadPress('8')">8</div>
+                <div class="key" onclick="keypadPress('9')">9</div>
+
+                <div class="key empty"></div>
+                <div class="key" onclick="keypadPress('0')">0</div>
+                <div class="key" onclick="keypadPress('.')">.</div>
+            </div>
+        </section>
+
+        <!-- =======================================
+             MODULE D: RECEIPT SCREEN
+        ======================================== -->
+        <section id="receipt-screen" class="screen">
+            <div class="receipt-header">
+                <div class="receipt-actions">
+                    <button class="action-btn" onclick="triggerDownload()">
+                        <span class="material-symbols-outlined">download</span> Download
+                    </button>
+                    <button class="action-btn" onclick="openShareSheet()">
+                        <span class="material-symbols-outlined">share</span> Share
+                    </button>
+                </div>
+
+                <div class="success-icon">
+                    <span class="material-symbols-outlined">check</span>
+                </div>
+                <div class="status-text">Successful</div>
+                <div class="amount-text"><span id="receipt-amount-val">-2.00</span> <span>(ETB)</span></div>
+            </div>
+
+            <div class="receipt-body">
+                <div class="receipt-row">
+                    <span class="label">Transaction Number</span>
+                    <span class="value" id="receipt-trans-id">DD86PJTUHG</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Transaction Time:</span>
+                    <span class="value">2026/04/08 16:05:46</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Transaction Type:</span>
+                    <span class="value">Transfer To Bank</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Transaction To:</span>
+                    <span class="value" id="receipt-to">EFREM </span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Bank Account Number:</span>
+                    <span class="value" id="receipt-account">10008979790099</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Bank Name:</span>
+                    <span class="value" id="receipt-bank">Commercial Bank of Ethiopia</span>
+                </div>
+
+                <div class="qr-code-section">
+                    <div class="qr-link" onclick="showQRCode()" style="cursor: pointer;">
+                        <span class="material-symbols-outlined">qr_code_2</span> QR Code
+                    </div>
+                </div>
+            </div>
+
+            <div class="receipt-footer">
+                <!-- Ad Banner -->
+                <div class="ad-banner mini">
+                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=800"
+                        alt="Car Ad" class="ad-bg">
+                    <div class="ad-content">
+                        <h2>Tele Play</h2>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: center; margin-top: 10px;">
+                    <button class="btn btn-finished" onclick="navigateTo('home-screen')">Finished</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =======================================
+             MODULE F: TRANSACTIONS SCREEN
+        ======================================== -->
+        <section id="transactions-screen" class="screen" style="background: #f8f9fa;">
+            <div class="page-header" style="background: transparent; border-bottom: none; padding-bottom: 20px;">
+                <span class="material-symbols-outlined back-btn" onclick="navigateTo('home-screen')"
+                    style="color: black;">arrow_back</span>
+                <h2 style="font-size: 18px; font-weight: 700; color: black; margin-left: 10px;">Transaction Message</h2>
+                <div style="flex: 1;"></div>
+                <span class="material-symbols-outlined" style="color: var(--text-dark);">calendar_today</span>
+            </div>
+
+            <div id="transactions-list" class="transactions-body" style="padding: 0 15px;">
+                <!-- Ticket Card -->
+                <div class="msg-ticket">
+                    <div class="msg-ticket-top">
+                        <div class="msg-dot"></div>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div class="msg-icon">
+                                <span class="material-symbols-outlined">check</span>
+                            </div>
+                            <div class="msg-info">
+                                <div class="msg-type">Transfer to Bank</div>
+                                <div class="msg-amount">-1.00</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="msg-ticket-divider"></div>
+                    <div class="msg-ticket-bottom">
+                        <div class="msg-detail">Transaction Time:08/04/2026 16:05:47</div>
+                        <div class="msg-detail">Transaction To:EFREM ESHETU AYELA</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Simulated Toast Notification -->
+        <div id="toast" class="toast">Receipt downloaded to device.</div>
+
+        <!-- QR Code Modal -->
+        <div id="qr-modal" class="overlay" onclick="closeQRModal()">
+            <div class="qr-modal-content" onclick="event.stopPropagation()">
+                <div class="qr-modal-header">
+                    <h3>Transaction QR Code</h3>
+                    <span class="material-symbols-outlined close-btn" onclick="closeQRModal()">close</span>
+                </div>
+                <div class="qr-display">
+                    <img id="receipt-qr-img" src="" alt="QR Code">
+                </div>
+                <div class="qr-footer">
+                    Scan to verify transaction
+                </div>
+            </div>
+        </div>
+
+        <!-- Simulated Share Bottom Sheet -->
+        <div id="share-overlay" class="overlay" onclick="closeShareSheet()"></div>
+        <div id="share-sheet" class="bottom-sheet">
+            <div class="sheet-header">
+                <h3>Share Via</h3>
+                <span class="material-symbols-outlined close-btn" onclick="closeShareSheet()">close</span>
+            </div>
+            <div class="share-grid">
+                <div class="share-app" onclick="closeShareSheet()">
+                    <div class="app-icon" style="background:#25D366;color:#fff;"><span
+                            class="material-symbols-outlined">chat</span></div>
+                    <span>WhatsApp</span>
+                </div>
+                <div class="share-app" onclick="closeShareSheet()">
+                    <div class="app-icon" style="background:#0088cc;color:#fff;"><span
+                            class="material-symbols-outlined">send</span></div>
+                    <span>Telegram</span>
+                </div>
+                <div class="share-app" onclick="closeShareSheet()">
+                    <div class="app-icon" style="background:#EA4335;color:#fff;"><span
+                            class="material-symbols-outlined">mail</span></div>
+                    <span>Email</span>
+                </div>
+                <div class="share-app" onclick="closeShareSheet()">
+                    <div class="app-icon" style="background:#6c757d;color:#fff;"><span
+                            class="material-symbols-outlined">content_copy</span></div>
+                    <span>Copy Link</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simulated Choose Bank Bottom Sheet -->
+        <div id="bank-overlay" class="overlay" onclick="closeBankSheet()"></div>
+        <div id="bank-sheet" class="bottom-sheet tall">
+            <div class="sheet-indicator"></div>
+            <div class="sheet-title">Choose Bank</div>
+
+            <div class="search-bar">
+                <span class="material-symbols-outlined">search</span>
+                <input type="text" placeholder="Search">
+            </div>
+
+            <div class="bank-grid">
+                <div class="bank-item" onclick="selectBank('Abay Bank')">
+                    <div class="bank-icon">AB</div>
+                    <span>Abay Bank</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Addis Bank S.C.')">
+                    <div class="bank-icon">AD</div>
+                    <span>Addis Bank S.C.</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Ahadu Bank')">
+                    <div class="bank-icon">AH</div>
+                    <span>Ahadu Bank</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Amhara Bank')">
+                    <div class="bank-icon">AM</div>
+                    <span>Amhara Bank</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Awash Bank')">
+                    <div class="bank-icon">AW</div>
+                    <span>Awash Bank</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Bank of Abyssinia')">
+                    <div class="bank-icon" style="color: goldenrod;">❖</div>
+                    <span>Bank of<br>Abyssinia</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Berhan Bank')">
+                    <div class="bank-icon">BR</div>
+                    <span>Berhan Bank</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Bunna Bank')">
+                    <div class="bank-icon">BN</div>
+                    <span>Bunna Bank</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Commercial Bank of Ethiopia')">
+                    <img src="img/cbe.png" alt="CBE" class="bank-logo-img">
+                    <span>Commercial<br>Bank of<br>Ethiopia</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Cooperative Bank of Oromia')">
+                    <div class="bank-icon" style="color: blue;">coop</div>
+                    <span>Cooperative<br>Bank of<br>Oromia</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Dashen Bank')">
+                    <img src="img/dashen.png" alt="Dashen" class="bank-logo-img">
+                    <span>Dashen Bank</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Enat Bank')">
+                    <div class="bank-icon" style="color: darkred;">EN</div>
+                    <span>Enat Bank</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Gadaa Bank')">
+                    <div class="bank-icon" style="color: red;">GD</div>
+                    <span>Gadaa Bank</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Global Bank Ethiopia')">
+                    <div class="bank-icon" style="color: darkorange;">G</div>
+                    <span>Global Bank<br>Ethiopia</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Goh Betoch Bank')">
+                    <div class="bank-icon" style="color: purple;">GB</div>
+                    <span>Goh Betoch<br>Bank</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Hibret Bank')">
+                    <div class="bank-icon" style="color: purple;">HB</div>
+                    <span>Hibret Bank</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Hijira Bank')">
+                    <div class="bank-icon" style="color: blue;">HJ</div>
+                    <span>Hijira Bank</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Zemen Bank')">
+                    <img src="img/zemen.png" alt="Zemen" class="bank-logo-img">
+                    <span>Zemen Bank</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Lion International Bank')">
+                    <div class="bank-icon" style="color: orange;">LI</div>
+                    <span>Lion<br>International<br>Bank</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Nib International Bank')">
+                    <div class="bank-icon" style="color: goldenrod;">NB</div>
+                    <span>Nib<br>International<br>Bank</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Oromia Bank')">
+                    <div class="bank-icon" style="color: green;">OR</div>
+                    <span>Oromia Bank</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Rammis Bank')">
+                    <div class="bank-icon" style="color: navy;">RM</div>
+                    <span>Rammis Bank</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Sidama Bank')">
+                    <div class="bank-icon" style="color: teal;">SD</div>
+                    <span>Sidama Bank</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Siingee Bank')">
+                    <img src="img/siinqee.png" alt="Siinqee" class="bank-logo-img">
+                    <span>Siingee Bank</span>
+                </div>
+                <div class="bank-item" onclick="selectBank('Siket Bank')">
+                    <div class="bank-icon" style="color: limegreen;">SK</div>
+                    <span>Siket Bank</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('SW registered:', reg.scope))
+                    .catch(err => console.error('SW error:', err));
+            });
+        }
+    </script>
+</body>
+
+</html>
